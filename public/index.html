@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DNI sin vueltas — Buscador de sedes de DNI y Pasaporte en Argentina</title>
+  <meta name="description" content="Buscador abierto de sedes oficiales para tramitar DNI y Pasaporte en toda la Argentina. Cruza RENAPER Nación, Provincia de Buenos Aires, CABA y las 24 jurisdicciones.">
+  <meta property="og:title" content="DNI sin vueltas — Sedes de DNI y Pasaporte en Argentina">
+  <meta property="og:description" content="Encontrá dónde tramitar DNI común, Exprés, 24 hs o Pasaporte en el turnero correcto sin perder tiempo entre portales desconectados.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://dni-sin-vueltas.lihuelsosa.workers.dev/">
+  <meta property="og:url" content="https://dni-sin-vueltas.lihuelsosa.workers.dev/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="DNI sin vueltas — Sedes de DNI y Pasaporte en Argentina">
+  <meta name="twitter:description" content="Buscador abierto de sedes oficiales de RENAPER, PBA, CABA y las 24 jurisdicciones, con turnero correcto y traductor de códigos PBA.">
+  <meta name="theme-color" content="#0B5FA5">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230B5FA5'/%3E%3Crect x='6' y='9' width='20' height='14' rx='2' fill='none' stroke='%23ffffff' stroke-width='2.2'/%3E%3Crect x='9' y='12.5' width='5' height='7' rx='1' fill='%23ffffff'/%3E%3Cpath d='M17 14h6M17 18h4' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-brand">
+        <h1 class="site-title">DNI sin vueltas</h1>
+        <p class="site-subtitle">Buscador abierto de sedes de DNI y Pasaporte en toda la Argentina. Cruza RENAPER Nación, Provincia de Buenos Aires, CABA y los portales de las 24 jurisdicciones.</p>
+      </div>
+      <div class="header-meta">
+        <div class="header-stats">
+          <span id="meta-total" class="stat-value">Cargando sedes...</span>
+          <span id="meta-updated" class="stat-label">Actualizando datos oficiales</span>
+        </div>
+        <div class="header-links">
+          <a href="data/sedes.json" download="sedes.json">JSON</a>
+          <a href="data/sedes.csv" download="sedes.csv">CSV</a>
+          <a href="https://github.com/lihuelsosa/dni-sin-vueltas" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="site-nav" aria-label="Secciones principales">
+    <div class="container nav-inner">
+      <a href="#buscar" class="nav-link is-active" data-tab="buscar">Buscar sede</a>
+      <a href="#delegacion" class="nav-link" data-tab="delegacion">Código PBA</a>
+      <a href="#trabado" class="nav-link" data-tab="trabado">DNI trabado</a>
+    </div>
+  </nav>
+
+  <main class="container main-content">
+    <section id="panel-buscar" class="tab-panel" aria-labelledby="heading-buscar">
+      <h2 id="heading-buscar" class="visually-hidden">Buscar sede de DNI o Pasaporte</h2>
+
+      <form id="search-form" class="filters-grid" autocomplete="off">
+        <div class="field field-query">
+          <label for="q">Localidad, barrio, partido, calle o código</label>
+          <input id="q" name="q" type="search" placeholder="Ejemplo: José León Suárez, 269, 7147, Rosario" enterkeyhint="search">
+        </div>
+
+        <div class="field">
+          <label for="f-provincia">Provincia</label>
+          <select id="f-provincia" name="provincia">
+            <option value="">Todas las provincias</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="f-tramite">Trámite</label>
+          <select id="f-tramite" name="tramite">
+            <option value="">Todos los trámites</option>
+            <option value="dni">DNI común</option>
+            <option value="dni_expres">DNI Exprés</option>
+            <option value="dni_24h">DNI 24 hs</option>
+            <option value="dni_instante">DNI al instante</option>
+            <option value="pasaporte">Pasaporte</option>
+            <option value="pasaporte_expres">Pasaporte Exprés</option>
+            <option value="pasaporte_instante">Pasaporte al instante</option>
+            <option value="cambio_domicilio">Cambio de domicilio</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="f-jurisdiccion">Organismo</label>
+          <select id="f-jurisdiccion" name="jurisdiccion">
+            <option value="">Todos los organismos</option>
+            <option value="renaper">RENAPER Nación (Mi Argentina)</option>
+            <option value="pba">Provincia de Buenos Aires (PBA)</option>
+            <option value="caba">CABA (GCBA)</option>
+          </select>
+        </div>
+
+        <div class="filters-actions">
+          <button type="button" id="btn-geo" class="btn btn-secondary">Ordenar por cercanía</button>
+          <button type="button" id="btn-clear" class="btn btn-ghost">Limpiar</button>
+          <span id="geo-status" class="geo-status" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+
+      <div id="provincia-card" class="provincia-card" hidden>
+        <div class="provincia-card-main">
+          <h3 id="prov-nombre" class="provincia-title"></h3>
+          <p id="prov-meta" class="provincia-meta"></p>
+          <p id="prov-nota" class="provincia-nota"></p>
+        </div>
+        <div class="provincia-card-actions">
+          <a id="prov-portal" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">Abrir turnero provincial</a>
+          <a id="prov-secundario" class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer" hidden>Mi Argentina (Nación)</a>
+        </div>
+      </div>
+
+      <div class="results-header">
+        <p id="results-count" class="results-count" role="status" aria-live="polite"></p>
+        <p id="results-hint" class="results-hint">Cada sede enlaza al turnero oficial exacto que le corresponde.</p>
+      </div>
+
+      <div id="results-list" class="results-list" aria-live="polite"></div>
+
+      <div id="results-more-wrap" class="more-wrap" hidden>
+        <button type="button" id="btn-more" class="btn btn-secondary">Ver más sedes</button>
+      </div>
+
+      <div class="all-provinces-wrap">
+        <h3 class="section-heading">Portales oficiales por jurisdicción</h3>
+        <p class="section-lead">Si tu provincia gestiona sus delegaciones locales en un turnero propio, entrá directo desde acá.</p>
+        <div id="provinces-directory" class="provinces-directory"></div>
+      </div>
+    </section>
+
+    <section id="panel-delegacion" class="tab-panel" aria-labelledby="heading-delegacion" hidden>
+      <h2 id="heading-delegacion" class="section-heading">Traductor de códigos de delegación PBA</h2>
+      <p class="section-lead">Cuando RENAPER o un correo institucional menciona un código como <code>del67@gob.gba.gov.ar</code> o <code>Delegación 269</code>, no suele decir dónde queda. Pegá el código, el mail o el nombre de la localidad.</p>
+
+      <div class="translator-box">
+        <div class="field field-wide">
+          <label for="del-input">Código, email o localidad de PBA</label>
+          <input id="del-input" type="search" placeholder="Ejemplo: del67@gob.gba.gov.ar, 67, 269, Capilla del Señor" enterkeyhint="search">
+        </div>
+      </div>
+
+      <div id="del-results" class="results-list" aria-live="polite"></div>
+    </section>
+
+    <section id="panel-trabado" class="tab-panel" aria-labelledby="heading-trabado" hidden>
+      <h2 id="heading-trabado" class="section-heading">Me trabaron el DNI o no funciona el seguimiento web</h2>
+
+      <div class="alert-box">
+        <h3 class="alert-title">El seguimiento web suele estar caído</h3>
+        <p>En pruebas realizadas el 29 de diciembre de 2026, <code>mitramite.renaper.gob.ar</code> no mostraba el formulario de consulta y devolvía un aviso de cuota vencida de Google reCAPTCHA. Usá el WhatsApp oficial de RENAPER para consultar el estado real.</p>
+      </div>
+
+      <div class="guide-grid">
+        <div class="guide-block">
+          <h3 class="guide-title">Ruta exacta en WhatsApp RENAPER</h3>
+          <p class="guide-text">Número oficial verificado: <strong>+54 9 11 5126-1789</strong> (lunes a viernes de 8 a 20 h).</p>
+          <ol class="guide-steps">
+            <li>Mandá un saludo para abrir el menú.</li>
+            <li>Respondé <strong>A</strong> (DNI).</li>
+            <li>Respondé <strong>G</strong> (Consultar el estado de su trámite).</li>
+            <li>Ingresá tu número de trámite con ceros adelante hasta completar <strong>11 dígitos</strong> (ejemplo: <code>00123456789</code>).</li>
+            <li>Si no te indica oficina física o lleva meses trabado, respondé <strong>B</strong> (Hablar con un operador).</li>
+          </ol>
+          <div class="guide-actions">
+            <a class="btn btn-primary" href="https://api.whatsapp.com/send?phone=5491151261789" target="_blank" rel="noopener noreferrer">Abrir WhatsApp RENAPER</a>
+            <a class="btn btn-secondary" href="https://canalunico.mininterior.gov.ar/renaper/" target="_blank" rel="noopener noreferrer">Formulario de reclamo oficial</a>
+          </div>
+        </div>
+
+        <div class="guide-block">
+          <h3 class="guide-title">Armá tu mensaje para copiar</h3>
+          <p class="guide-text">Se genera en tu propio navegador. Esta página no envía ni guarda nada.</p>
+          <div class="msg-fields">
+            <div class="field">
+              <label for="msg-tramite">Número de trámite</label>
+              <input id="msg-tramite" type="text" inputmode="numeric" placeholder="Ejemplo: 123456789">
+            </div>
+            <div class="field">
+              <label for="msg-nombre">Nombre y apellido (opcional)</label>
+              <input id="msg-nombre" type="text" placeholder="Como figura en tu documento">
+            </div>
+          </div>
+          <textarea id="msg-output" class="msg-output" rows="4" readonly></textarea>
+          <div class="guide-actions">
+            <button type="button" id="btn-copy-msg" class="btn btn-primary">Copiar mensaje</button>
+            <a class="btn btn-secondary" href="mailto:consultas@renaper.gob.ar">Escribir a consultas@renaper.gob.ar</a>
+            <span id="copy-status" class="geo-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ref-section">
+        <h3 class="section-heading">Aranceles de referencia y DNI digital</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Trámite</th>
+                <th>Valor de referencia</th>
+                <th>Notas prácticas</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>DNI común (nuevo ejemplar)</td>
+                <td class="tabular">$ 20.000</td>
+                <td>Envío postal a domicilio. Confirmar importe vigente en la sede o turnero.</td>
+              </tr>
+              <tr>
+                <td>DNI Exprés</td>
+                <td class="tabular">$ 52.000</td>
+                <td>Demora aproximada de 48 a 96 h hábiles. En Mi Argentina pide pago online con tarjeta.</td>
+              </tr>
+              <tr>
+                <td>DNI 24 hs</td>
+                <td class="tabular">$ 82.000</td>
+                <td>Entrega en 24 h hábiles retirando en oficina de origen (sujeto a sedes habilitadas).</td>
+              </tr>
+              <tr>
+                <td>Pasaporte común</td>
+                <td class="tabular">$ 130.000</td>
+                <td>Valor de referencia publicado por GCBA y RENAPER.</td>
+              </tr>
+              <tr>
+                <td>Pasaporte Exprés</td>
+                <td class="tabular">$ 260.000</td>
+                <td>Entrega acelerada sujeta a disponibilidad de cada sede.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ref-note"><strong>Sobre el DNI digital (Mi Argentina):</strong> sirve para trámites presenciales donde está aceptado por ley, pero la mayoría de los bancos locales, billeteras y plataformas internacionales siguen exigiendo fotografía del DNI tarjeta físico (frente y dorso) o pasaporte vigente.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-col">
+        <p class="footer-strong">Proyecto cívico independiente y abierto</p>
+        <p class="footer-copy">Sin fines de lucro, sin afiliación gubernamental, sin cookies, sin trackers y sin recopilar datos personales. Confirmá siempre horarios, cupos y aranceles en el portal oficial antes de concurrir.</p>
+      </div>
+      <div class="footer-col footer-links">
+        <a href="data/sedes.json" download="sedes.json">Descargar sedes.json</a>
+        <a href="data/sedes.csv" download="sedes.csv">Descargar sedes.csv</a>
+        <a href="data/provincias.json" download="provincias.json">Descargar provincias.json</a>
+        <a href="https://github.com/lihuelsosa/dni-sin-vueltas" target="_blank" rel="noopener noreferrer">Código fuente y correcciones en GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

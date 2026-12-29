@@ -1,0 +1,194 @@
+[
+  {
+    "nombre": "Buenos Aires",
+    "organismo": "Registro Provincial de las Personas (PBA) y RENAPER Nación",
+    "portal_url": "https://turnos-documentacion.rpp.gba.gob.ar/",
+    "portal_secundario_url": "https://mi.argentina.gob.ar/turnos",
+    "modalidad_nota": "Las delegaciones provinciales usan el turnero PBA (sin Mi Argentina, con CAPTCHA). Los CDR nacionales y ANSES RENAPER usan Mi Argentina.",
+    "telefono": "148"
+  },
+  {
+    "nombre": "Ciudad Autónoma de Buenos Aires",
+    "organismo": "GCBA Registro Civil y RENAPER Nación",
+    "portal_url": "https://buenosaires.gob.ar/tramites/dni-nuevo-ejemplar",
+    "portal_secundario_url": "https://mi.argentina.gob.ar/turnos",
+    "modalidad_nota": "Las sedes comunales y CDR porteños piden turno con cuenta miBA y cobran solo con débito o billeteras virtuales (sin efectivo). Los CDR nacionales en CABA usan Mi Argentina.",
+    "telefono": "147"
+  },
+  {
+    "nombre": "Catamarca",
+    "organismo": "Registro Civil de Catamarca",
+    "portal_url": "https://turnos.catamarca.gob.ar",
+    "portal_secundario_url": "https://mi.argentina.gob.ar/turnos",
+    "modalidad_nota": "Turnos presenciales mediante el sistema provincial de turnos web y CDR nacional vía Mi Argentina.",
+    "telefono": ""
+  },
+  {
+    "nombre": "Chaco",
+    "organismo": "Registro Civil de Chaco",
+    "portal_url": "https://chaco.gob.ar",
+    "portal_secundario_url": "https://mi.argentina.gob.ar/turnos",
+    "modalidad_nota": "Turnos en delegaciones provinciales según disponibilidad local y en el CDR nacional vía Mi Argentina.",
+    "telefono": ""
+  },
+  {
+    "nombre": "Chubut",
+    "organismo": "Registro Civil del Chubut",
+    "portal_url": "https://chubut.gob.ar",
+    "portal_secundario_url": "https://mi.argentina.gob.ar/turnos",
+    "modalidad_nota": "Turnos provinciales gestionados desde el portal oficial y el asistente virtual DINO, además de los CDR nacionales en Mi Argentina.",
+    "telefono": ""
+  },
+  {
+    "nombre": "Córdoba",
+    "organismo": "Registro Civil de Córdoba",
+    "portal_url": "https://vedi.cordoba.gob.ar",
+    "portal_secundario_url": "https://mi.argentina.gob.ar/turnos",
+    "modalidad_nota": "En Córdoba Capital se sacan por Vecino Digital (VeDi) para Registro Civil Central y CPC. Los CDR nacionales usan Mi Argentina.",
+    "telefono": ""
+  },
+  {
+    "nombre": "Corrientes",
+    "organismo": "Registro Provincial de las Personas de Corrientes",
+    "portal_url": "https://www.registrocivilctes.gob.ar",
+    "portal_secundario_url": "https://mi.argentina.gob.ar/turnos",
+    "modalidad_nota": "Turnos y autogestión en el portal provincial y oficinas nacionales en Mi Argentina.",
+    "telefono": ""
+  },
+  {
+    "nombre": "Entre Ríos",
+    "organismo": "Registro Civil de Entre Ríos",
+    "portal_url": "https://apps.entrerios.gov.ar/gestorTurnos/",
+    "portal_secundario_url": "https://www.mientrerios.gob.ar",
+    "modalidad_nota": "Turnos web a través del Gestor de Turnos provincial o Mi Entre Ríos, además de los CDR nacionales en Mi Argentina.",
+    "telefono": ""
+  },
+  {
+    "nombre": "Formosa",
+    "organismo": "Registro Civil de Formosa",
+    "portal_url": "https://www.formosa.gob.ar/registrocivil",
+    "portal_secundario_url": "https://mi.argentina.gob.ar/turnos",
+    "modalidad_nota": "Consultá delegaciones y horarios en el portal provincial. No figura CDR nacional propio en la planilla pública de RENAPER.",
+    "telefono": ""
+  },
+  {
+    "nombre": "Jujuy",
+    "organismo": "Registro Civil de Jujuy (tuJujuy)",
+    "portal_url": "https://tramites.tu.jujuy.gob.ar",
+    "portal_secundario_url": "https://mi.argentina.gob.ar/turnos",
+    "modalidad_nota": "Turnos online mediante el portal unificado tuJujuy. No figura CDR nacional propio en la planilla pública de RENAPER.",
+    "telefono": ""
+  },
+  {
+    "nombre": "La Pampa",
+    "organismo": "Dirección General del Registro Civil de La Pampa",
+    "portal_url": "https://mi.argentina.gob.ar/turnos",
+    "portal_secundario_url": "https://www.argentina.gob.ar/interior/dni/centros-de-atencion-renaper",
+    "modalidad_nota": "Atención presencial en delegaciones provinciales (Santa Rosa y General Pico) y CDR nacional vía Mi Argentina.",
+    "telefono": ""
+  },
+  {
+    "nombre": "La Rioja",
+    "organismo": "Registro Civil de La Rioja",
+    "portal_url": "https://registrocivil.larioja.gob.ar",
+    "portal_secundario_url": "https://mi.argentina.gob.ar/turnos",
+    "modalidad_nota": "Turnos y gestiones en el portal del Registro Civil provincial. No figura CDR nacional propio en la planilla pública de RENAPER.",
+    "telefono": ""
+  },
+  {
+    "nombre": "Mendoza",
+    "organismo": "Registro Civil de Mendoza (MxM)",
+    "portal_url": "https://www.mendoza.gov.ar",
+    "portal_secundario_url": "https://mi.argentina.gob.ar/turnos",
+    "modalidad_nota": "Los turnos del Registro Civil provincial se sacan por la plataforma Mendoza por Mí (MxM). Los CDR nacionales usan Mi Argentina.",
+    "telefono": ""
+  },
+  {
+    "nombre": "Misiones",
+    "organismo": "Registro Provincial de las Personas de Misiones",
+    "portal_url": "https://misiones.gob.ar",
+    "portal_secundario_url": "https://mi.argentina.gob.ar/turnos",
+    "modalidad_nota": "Las delegaciones provinciales atienden principalmente por orden de llegada (el sitio registrocivil.misiones.gov.ar suele estar fuera de servicio); los CDR nacionales usan Mi Argentina.",
+    "telefono": ""
+  },
+  {
+    "nombre": "Neuquén",
+    "organismo": "Dirección Provincial de Registro Civil de Neuquén",
+    "portal_url": "https://registrocivil.neuquen.gob.ar",
+    "portal_secundario_url": "https://mi.argentina.gob.ar/turnos",
+    "modalidad_nota": "Turnos y delegaciones en el sitio oficial provincial. No figura CDR nacional propio en la planilla pública de RENAPER.",
+    "telefono": ""
+  },
+  {
+    "nombre": "Río Negro",
+    "organismo": "Registro Civil de Río Negro",
+    "portal_url": "https://registrocivil.rionegro.gov.ar",
+    "portal_secundario_url": "https://mi.argentina.gob.ar/turnos",
+    "modalidad_nota": "Atención por orden de llegada o turno según delegación en el portal provincial, además de CDR nacionales en Mi Argentina.",
+    "telefono": ""
+  },
+  {
+    "nombre": "Salta",
+    "organismo": "Registro Civil de Salta",
+    "portal_url": "https://registrocivilsalta.gob.ar",
+    "portal_secundario_url": "https://mi.argentina.gob.ar/turnos",
+    "modalidad_nota": "Turnos digitales en la web provincial o llamando al 148, además de oficinas nacionales en Mi Argentina.",
+    "telefono": "148"
+  },
+  {
+    "nombre": "San Juan",
+    "organismo": "Registro Civil de San Juan",
+    "portal_url": "https://registrocivil.sanjuan.gob.ar",
+    "portal_secundario_url": "https://mi.argentina.gob.ar/turnos",
+    "modalidad_nota": "Turnos online en el portal provincial o por WhatsApp oficial CiDi (264 459-2201), además de CDR nacional en Mi Argentina.",
+    "telefono": "264 459-2201"
+  },
+  {
+    "nombre": "San Luis",
+    "organismo": "Registro Civil de San Luis",
+    "portal_url": "https://registrocivilsanluis.sanluis.gob.ar",
+    "portal_secundario_url": "https://mi.argentina.gob.ar/turnos",
+    "modalidad_nota": "Inicio de trámite, tasas y turnos en el portal provincial, más CDR nacional vía Mi Argentina.",
+    "telefono": ""
+  },
+  {
+    "nombre": "Santa Cruz",
+    "organismo": "Registros Civiles de Santa Cruz",
+    "portal_url": "https://www.santacruz.gob.ar",
+    "portal_secundario_url": "https://mi.argentina.gob.ar/turnos",
+    "modalidad_nota": "Atención y operativos coordinados por el portal provincial. No figura CDR nacional propio en la planilla pública de RENAPER.",
+    "telefono": ""
+  },
+  {
+    "nombre": "Santa Fe",
+    "organismo": "Registro Civil de Santa Fe",
+    "portal_url": "https://www.santafe.gob.ar/gestionesciudadanas/",
+    "portal_secundario_url": "https://mi.argentina.gob.ar/turnos",
+    "modalidad_nota": "Turnos web desde el portal oficial de la provincia de Santa Fe y CDR nacionales vía Mi Argentina.",
+    "telefono": ""
+  },
+  {
+    "nombre": "Santiago del Estero",
+    "organismo": "Registro Civil de Santiago del Estero",
+    "portal_url": "http://turnos.sde.gob.ar",
+    "portal_secundario_url": "https://mi.argentina.gob.ar/turnos",
+    "modalidad_nota": "Turnos online para nuevo ejemplar de DNI y actas en el turnero provincial (opera por HTTP sin HTTPS), además de CDR nacional en Mi Argentina.",
+    "telefono": ""
+  },
+  {
+    "nombre": "Tierra del Fuego",
+    "organismo": "Registro Civil de Tierra del Fuego",
+    "portal_url": "https://registrocivil.tierradelfuego.gob.ar",
+    "portal_secundario_url": "https://mi.argentina.gob.ar/turnos",
+    "modalidad_nota": "Delegaciones de Ushuaia, Río Grande y Tolhuin en el sitio oficial. No figura CDR nacional propio en la planilla pública de RENAPER.",
+    "telefono": ""
+  },
+  {
+    "nombre": "Tucumán",
+    "organismo": "Registro Civil de Tucumán",
+    "portal_url": "https://www.regciviltucuman.gob.ar",
+    "portal_secundario_url": "https://mi.argentina.gob.ar/turnos",
+    "modalidad_nota": "Turnos online de DNI y Pasaporte en el portal provincial, además de CDR nacionales en Mi Argentina.",
+    "telefono": ""
+  }
+]
