@@ -60,3 +60,43 @@ Si alguna vez les sirve publicar las sedes de Nación y provincias bajo un mismo
 Saludos,
 Lihuel Sosa
 ```
+
+---
+
+## 3. Difusión en Reddit (auditada por reglas, 29/12/2026)
+
+### A. `r/devsarg` (permitido hoy — flair obligatorio: `proyectos`)
+- **Título:** `Crucé los listados oficiales de RENAPER, PBA, CABA y GeoRef AR en una web estática open-source para buscar sedes de DNI/Pasaporte (Python stdlib + Vanilla JS)`
+- **Enfoque:** técnico (ETL sin dependencias externas, turnero stateful PBA con `ThreadPoolExecutor`, normalización de typos oficiales y ranking client-side + preguntas concretas de arquitectura/datasets).
+- **Repo:** https://github.com/lihuelsosa/dni-sin-vueltas
+- **Web:** https://dni-sin-vueltas.lihuelsosa.workers.dev
+
+### B. `r/argentina` (NO publicar martes — solo viernes en `Clasificados 🗞️`)
+- **Por qué no salió hoy martes:** la Regla 5 restringe proyectos/webs propios exclusivamente a `Viernes de Clasificados` con flair `Clasificados 🗞️` y aprobación manual de moderación (fuera de los viernes se remueve y puede terminar en ban permanente). Además los martes y viernes son "días de purga" (ban de 24 hs ante cualquier contenido interpretado como político). Evitar mencionar IA (Regla 3).
+- **Borrador neutro para un viernes (flair `Clasificados 🗞️`):**
+  - **Título:** `DNI sin vueltas: buscador abierto de sedes de DNI y Pasaporte en toda la Argentina (online, gratuito)`
+  - **Cuerpo:**
+    ```text
+    Online / toda la Argentina (proyecto gratuito, sin fines de lucro ni publicidad).
+
+    Armé un buscador que junta en un solo lugar las sedes oficiales para tramitar DNI común, Exprés, 24 hs o Pasaporte cruzando RENAPER Nación, delegaciones de la Provincia de Buenos Aires (con traductor de códigos como del67 o 269), CABA y los portales de las 24 jurisdicciones.
+
+    Te muestra qué turnero corresponde en cada caso (Mi Argentina, PBA o miBA), no pide DNI ni cookies y todos los datos están en JSON/CSV abiertos.
+
+    Web: https://dni-sin-vueltas.lihuelsosa.workers.dev
+    Código y datos: https://github.com/lihuelsosa/dni-sin-vueltas
+    ```
+
+### C. `r/BuenosAires` (NO publicar todavía — Regla 2 exige participación previa)
+- **Por qué no salió hoy:** la Regla 2 permite compartir proyectos propios solo después de haber participado en la comunidad (responder preguntas, comentar y ayudar); actualmente la cuenta `u/LihuelCases` tiene 0 comentarios en ese sub. Además Regla 4 prohíbe posts políticos y Regla 3 prohíbe pedir donaciones.
+- **Borrador apolítico para cuando haya participación previa (sin flair, no disponibles en el sub):**
+  - **Título:** `Armé un buscador gratuito de sedes de DNI y Pasaporte en CABA y GBA que separa qué va por Mi Argentina, PBA o miBA`
+  - **Cuerpo:**
+    ```text
+    Como en AMBA conviven oficinas de RENAPER Nación (Mi Argentina), delegaciones de PBA (turnero provincial aparte) y sedes de CABA (miBA), armé una web gratuita y sin login que cruza todo en un solo buscador.
+
+    Sirve para ver qué sede hace DNI común, Exprés, 24 hs o Pasaporte, traducir códigos de delegación bonaerenses (como del67 o 269) a dirección real, y acceder al WhatsApp oficial de RENAPER cuando el seguimiento web no carga.
+
+    Web: https://dni-sin-vueltas.lihuelsosa.workers.dev
+    Código abierto: https://github.com/lihuelsosa/dni-sin-vueltas
+    ```
