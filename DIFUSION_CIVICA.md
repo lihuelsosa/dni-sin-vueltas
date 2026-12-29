@@ -8,31 +8,32 @@ Estos textos son **borradores para revisar y publicar manualmente** si decidís 
 
 ### Post 1
 ```text
-Armé DNI sin vueltas, una web abierta y gratuita para encontrar dónde tramitar DNI o Pasaporte en toda la Argentina sin perder horas entre portales que no se hablan entre sí.
+En X se matan todo el día, pero @JMilei, @Kicillofok y @jorgemacri se pusieron de acuerdo en algo: hacerte perder el día entre 24 portales rotos para sacar un DNI.
 
-Web: https://dni-sin-vueltas.lihuelsosa.workers.dev
-Código y datos: https://github.com/lihuelsosa/dni-sin-vueltas
+Me cansé y armé DNI sin vueltas. Gratis, sin login y open source:
+https://dni-sin-vueltas.lihuelsosa.workers.dev
 ```
 
 ### Post 2
 ```text
-Cruza datos oficiales públicos de RENAPER Nación, Provincia de Buenos Aires, CABA y los portales de las 24 jurisdicciones.
+Nación (@renaper_ar) habla de motosierra y tecnología, pero mitramite.renaper.gob.ar está roto porque se les venció la cuota GRATIS de reCAPTCHA y el mapa viejo de sedes da 404.
 
-Filtrás por localidad, barrio o trámite (común, Exprés, 24 hs, Pasaporte) y te manda al turnero real: Mi Argentina, PBA o miBA.
+Mi Argentina solo muestra 143 oficinas y oculta las que tenés a 5 cuadras.
 ```
 
 ### Post 3
 ```text
-También resuelve dos dolores reales:
-- Traductor de códigos PBA (pegás del67 o 269 y ves la dirección).
-- Ruta por WhatsApp de RENAPER para DNI trabado, porque mitramite.renaper.gob.ar tiene caída la consulta y vencida la cuota de reCAPTCHA.
+El "Estado presente" de @BAProvincia no se queda atrás: 403 delegaciones en un turnero aparte con typos en sus propios partidos (Trenque Launquen, Hipolito Irigoyen) y mails que tiran "del67" sin dirección.
+
+¿Y @gcba? Otro kiosco aparte con miBA y sin efectivo.
 ```
 
 ### Post 4
 ```text
-Ojalá algún equipo técnico de @renaper_ar @BAProvincia @gcba @Kicillofok @JMilei tome la posta: arreglar mitramite.renaper.gob.ar y publicar un listado abierto único de sedes.
+El resto del país: 22 portales distintos (Misiones caído, Santiago del Estero sin HTTPS). Un quilombo federal que se arreglaba con un JSON abierto de 551 filas.
 
-Sin login, sin cookies ni trackers. Si falta una sede, issue o PR en GitHub.
+Todo unificado (buscador, Exprés, 24 hs, traductor PBA y guía DNI trabado):
+https://github.com/lihuelsosa/dni-sin-vueltas
 ```
 
 ---
